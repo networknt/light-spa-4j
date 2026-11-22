@@ -1,5 +1,16 @@
 # Change Log
 
+## [2.5.1](https://github.com/networknt/light-spa-4j/tree/2.5.1) (2026-11-21)
+
+**Commits:**
+
+- upgrade to version 2.5.1 before release in 2.x branch ([f266d09](https://github.com/networknt/light-spa-4j/commit/f266d092cfa762c979ab817fb4acb83c50521824)) (by Steve Hu)
+- upgrade logback to 1.6.8 from 1.6.7 ([56070ee](https://github.com/networknt/light-spa-4j/commit/56070ee56ae2cbadd53ae00492e37b2e0a9cae17)) (by Steve Hu)
+- upgrade logback to 1.6.7 from 1.6.6 ([368ab70](https://github.com/networknt/light-spa-4j/commit/368ab70ab87db97461c9fec54197c15d6a3f5a09)) (by Steve Hu)
+- upgrade maven-version to 2.25.2 from 2.23.0 ([523161b](https://github.com/networknt/light-spa-4j/commit/523161be7bf7851cec030033b19f5d724be3898e)) (by Steve Hu)
+- upgrade maven-surefire to 3.6.1 from 3.6.0 ([8250553](https://github.com/networknt/light-spa-4j/commit/8250553bf897647509ff6f42c119070d34d97192)) (by Steve Hu)
+- upgrade to version 2.5.1-SNAPSHOT after release in 2.x branch ([ce1f489](https://github.com/networknt/light-spa-4j/commit/ce1f489e3fcbaa08028b948bb8e78a0ad438cde3)) (by Steve Hu)
+
 ## [2.5.0](https://github.com/networknt/light-spa-4j/tree/2.5.0) (2026-11-04)
 
 **Commits:**
