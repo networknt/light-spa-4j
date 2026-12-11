@@ -1,5 +1,12 @@
 # Change Log
 
+## [2.4.2](https://github.com/networknt/light-spa-4j/tree/2.4.2) (2026-12-11)
+
+**Commits:**
+
+- upgrade to version 2.4.2 before release in patch branch ([0180eb3](https://github.com/networknt/light-spa-4j/commit/0180eb3e3fea4f1c1d18c25f415b28315f480f9a)) (by Steve Hu)
+- upgrade jackson to 2.22.4 from 2.22.3 ([6dfd04c](https://github.com/networknt/light-spa-4j/commit/6dfd04c221210ed7aa18b0a2983e3fda14c82013)) (by Steve Hu)
+
 ## [2.4.1](https://github.com/networknt/light-spa-4j/tree/2.4.1) (2026-10-11)
 
 **Commits:**
