@@ -4,6 +4,7 @@
 
 **Commits:**
 
+- upgrade central-publishing to 0.12.0 from 0.11.0 ([e02e67e](https://github.com/networknt/light-spa-4j/commit/e02e67e2bb47dfa29a54548f7afb07a47f586082)) (by Steve Hu)
 - upgrade to version 2.4.2 before release in patch branch ([0180eb3](https://github.com/networknt/light-spa-4j/commit/0180eb3e3fea4f1c1d18c25f415b28315f480f9a)) (by Steve Hu)
 - upgrade jackson to 2.22.4 from 2.22.3 ([6dfd04c](https://github.com/networknt/light-spa-4j/commit/6dfd04c221210ed7aa18b0a2983e3fda14c82013)) (by Steve Hu)
 
