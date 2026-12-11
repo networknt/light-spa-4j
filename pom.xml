@@ -106,7 +106,7 @@
         <version.undertow>2.4.4.Final</version.undertow>
         <version.snakeyaml>2.7</version.snakeyaml>
         <version.caffeine>3.3.1</version.caffeine>
-        <version.facebook>2026.9.0</version.facebook>
+        <version.facebook>2026.11.0</version.facebook>
         <version.redisson>4.9.0</version.redisson>
         <versions.maven-version>2.25.3</versions.maven-version>
         <version.maven-javadoc>3.12.0</version.maven-javadoc>
