@@ -175,7 +175,14 @@ class MsalSessionLoggingTest {
     }
 
     @Test void cachedVerificationDoesNotLogCredentials() throws Exception {
-        LocalLegacyVerifier verifier = new LocalLegacyVerifier();
+        // Multi-server verification only caches claims with an explicit prefix and service list.
+        LocalLegacyVerifier verifier = new LocalLegacyVerifier() {
+            @Override public JwtClaims verifyJwt(String jwt, boolean ignoreExpiry, boolean token,
+                    String prefix, String path, List<String> services) throws InvalidJwtException, ExpiredTokenException {
+                assertEquals("/portal/a28/resource", path);
+                return super.verifyJwt(jwt, ignoreExpiry, token, "/portal", path, List.of("PORTAL"));
+            }
+        };
         Map<String, Object> entries = new HashMap<>();
         java.util.concurrent.atomic.AtomicInteger hits = new java.util.concurrent.atomic.AtomicInteger();
         var cache = (com.networknt.cache.CacheManager) java.lang.reflect.Proxy.newProxyInstance(
@@ -198,6 +205,7 @@ class MsalSessionLoggingTest {
         field.set(null, verifier);
         String jwt = token(CSRF);
         assertEquals(200, probe.request(jwt, CSRF, "").statusCode());
+        assertEquals(0, hits.get(), "first request must verify the token before caching it");
         assertEquals(200, probe.request(jwt, CSRF, "").statusCode());
         assertTrue(hits.get() > 0, "second request must use the real verifier cache-hit path");
     }

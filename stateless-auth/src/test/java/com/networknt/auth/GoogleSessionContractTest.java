@@ -3,6 +3,7 @@ package com.networknt.auth;
 import com.networknt.config.Config;
 import com.networknt.config.JsonMapper;
 import com.networknt.monad.Success;
+import com.networknt.security.JwtVerifier;
 import io.undertow.Undertow;
 import io.undertow.server.HttpServerExchange;
 import io.undertow.util.Headers;
@@ -26,6 +27,7 @@ class GoogleSessionContractTest {
     private Undertow oauth, gateway;
     private String base;
     private RsaJsonWebKey key;
+    private JwtVerifier previousVerifier;
     private Map<String, Object> gis;
     private Object oldOrigin;
     private StatelessAuthConfig auth;
@@ -36,6 +38,9 @@ class GoogleSessionContractTest {
     @BeforeEach void start() throws Exception {
         key = RsaJwkGenerator.generateJwk(2048); key.setKeyId(UUID.randomUUID().toString());
         oauth = Undertow.builder().addHttpsListener(5882, "localhost", tls()).setHandler(this::oauth).build(); oauth.start();
+        // Each fixture serves a new signing key at the same URL. Keep its cached JWK set local to this test.
+        previousVerifier = StatelessAuthHandler.jwtVerifier;
+        StatelessAuthHandler.jwtVerifier = new JwtVerifier(StatelessAuthHandler.securityConfig);
         gis = Config.getInstance().getJsonMapConfig("google-sign-in");
         oldOrigin = gis.put("allowedOrigin", "https://signin.example");
         auth = StatelessAuthConfig.load(); oldRedirect = auth.getRedirectUri(); oldDeny = auth.getDenyUri();
@@ -51,7 +56,12 @@ class GoogleSessionContractTest {
         base = "http://127.0.0.1:" + ((InetSocketAddress) gateway.getListenerInfo().get(0).getAddress()).getPort();
     }
     @AfterEach void stop() {
-        if (gateway != null) gateway.stop(); if (oauth != null) oauth.stop();
+        try {
+            if (gateway != null) gateway.stop();
+            if (oauth != null) oauth.stop();
+        } finally {
+            if (previousVerifier != null) StatelessAuthHandler.jwtVerifier = previousVerifier;
+        }
         if (gis != null) { if (oldOrigin == null) gis.remove("allowedOrigin"); else gis.put("allowedOrigin", oldOrigin); }
         if (auth != null) { auth.setRedirectUri(oldRedirect); auth.setDenyUri(oldDeny); }
     }
